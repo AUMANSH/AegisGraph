@@ -1,0 +1,28 @@
+[
+  {
+    "name": "resolve_metric",
+    "description": "Bind one governed request to an approved join path.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string", "minLength": 1, "maxLength": 300},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 100}
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "propagate_risk",
+    "description": "Run conditional supply shocks for a bound Tier 3 supplier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "supplier": {"type": "string", "pattern": "^S3(0[1-9]|1[0-6])$"},
+        "trials": {"type": "integer", "minimum": 100, "maximum": 20000}
+      },
+      "required": ["supplier", "trials"],
+      "additionalProperties": false
+    }
+  }
+]
