@@ -1,5 +1,7 @@
 bundle:
   name: aegisgraph
+  engine: direct
+  databricks_cli_version: ">= 1.14.0"
 sync:
   paths: [../..]
   exclude: [../../apps, ../../.tools, ../../.venv, ../../build]

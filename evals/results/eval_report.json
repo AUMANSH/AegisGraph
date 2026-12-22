@@ -1117,8 +1117,8 @@
         },
         {
           "agent": "RiskModel",
-          "revenue": 723631,
-          "p95": 13.07
+          "revenue": 706764,
+          "p95": 12.89
         },
         {
           "agent": "PolicyAuditor",
@@ -1225,8 +1225,8 @@
         },
         {
           "agent": "RiskModel",
-          "revenue": 3112303,
-          "p95": 58.57
+          "revenue": 2943057,
+          "p95": 55.47
         },
         {
           "agent": "PolicyAuditor",
@@ -1333,8 +1333,8 @@
         },
         {
           "agent": "RiskModel",
-          "revenue": 342999,
-          "p95": 11.48
+          "revenue": 332405,
+          "p95": 11.2
         },
         {
           "agent": "PolicyAuditor",
@@ -1441,8 +1441,8 @@
         },
         {
           "agent": "RiskModel",
-          "revenue": 299092,
-          "p95": 13.49
+          "revenue": 287757,
+          "p95": 12.82
         },
         {
           "agent": "PolicyAuditor",

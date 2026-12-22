@@ -48,7 +48,7 @@ def features(current, as_of):
     entropy = alloc.groupBy(F.col("target_id").alias("supplier_id")).agg(
         F.sum(-F.col("share") * F.log2("share")).alias("entropy")
     )
-    # Smooth breach frequency with an empirical prior, then adjust log odds for exposure.
+    # Smooth breach frequency with a Beta(2, 8) prior before adjusting for exposure.
     combined = (
         activity.join(delays, "supplier_id")
         .join(entropy, "supplier_id", "left")
@@ -61,7 +61,15 @@ def features(current, as_of):
         + 0.15 * F.col("elasticity")
         - 0.12 * F.col("entropy")
     )
-    combined = combined.withColumn("risk_score", 1 / (1 + F.exp(-logit)))
+    # Preserve ranking while matching the portfolio's observed breach prevalence.
+    # Scale probabilities toward zero or one to stay inside the probability simplex.
+    combined = combined.withColumn("raw", 1 / (1 + F.exp(-logit)))
+    population = combined.agg(F.avg("raw").alias("mean_raw"), F.avg("breach_rate").alias("rate"))
+    raw, mean, rate = F.col("raw"), F.col("mean_raw"), F.col("rate")
+    calibrated = F.when(mean >= rate, raw * rate / mean).otherwise(
+        1 - (1 - raw) * (1 - rate) / (1 - mean)
+    )
+    combined = combined.crossJoin(F.broadcast(population)).withColumn("risk_score", calibrated)
     risk = combined.select(
         "supplier_id",
         *[

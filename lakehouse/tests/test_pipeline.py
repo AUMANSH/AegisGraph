@@ -54,6 +54,8 @@ def test_unchanged(lake):
 
 def test_features(lake):
     risk = lake[0]["risk"]
+    stats = risk.selectExpr("avg(breach_rate)", "avg(risk_score)").first()
+    assert stats[0] == pytest.approx(stats[1], abs=1e-6)
     assert not risk.filter("risk_score<=0 or risk_score>=1 or entropy<0 or entropy>1").take(1)
     assert risk.where("supplier_id='S104'").first().entropy == 0
     assert risk.where("supplier_id='S101'").first().entropy > 0

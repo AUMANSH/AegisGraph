@@ -26,12 +26,21 @@ def export():
             cloud / "fabric/refresh.py",
         ]
     }
+    stages = load("build/stages.json")
+    for restricted in Resolver().policy["roles"]["analyst"]["denied"]:
+        table, field = restricted.split(".")
+        for layer in stages.values():
+            for sample in layer.get(table, {}).get("rows", []):
+                sample[field] = "Restricted"
+                sample.pop("digest", None)
     for name, doc in {
         "artifacts": artifacts,
         "ontology": Resolver().export(),
         "tools": load("agents/runtime/tools.json"),
         "eval_report": report,
-        **{n: load(f"build/{n}.json") for n in ("gold", "quality", "stages")},
+        "stages": stages,
+        "gold": load("build/gold.json"),
+        "quality": dq,
     }.items():
         (folder / f"{name}.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
 
