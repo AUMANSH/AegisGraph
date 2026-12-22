@@ -1,0 +1,2 @@
+expression Database = Sql.Database("$ENDPOINT", "AegisLakehouse")
+	kind: m

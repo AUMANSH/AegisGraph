@@ -1,0 +1,22 @@
+table Risk
+	measure 'Mean supplier risk' = AVERAGE(Risk[risk_score])
+		formatString: 0.00%
+
+	column supplier_id
+		dataType: string
+		sourceColumn: supplier_id
+
+	column risk_score
+		dataType: double
+		sourceColumn: risk_score
+
+	column entropy
+		dataType: double
+		sourceColumn: entropy
+
+	partition risk = entity
+		mode: directLake
+		source
+			entityName: risk
+			schemaName: gold
+			expressionSource: Database

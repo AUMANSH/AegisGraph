@@ -1,0 +1,20 @@
+table Suppliers
+	column supplier_id
+		dataType: string
+		isKey
+		sourceColumn: supplier_id
+
+	column name
+		dataType: string
+		sourceColumn: name
+
+	column country
+		dataType: string
+		sourceColumn: country
+
+	partition suppliers = entity
+		mode: directLake
+		source
+			entityName: suppliers
+			schemaName: gold
+			expressionSource: Database

@@ -1,0 +1,38 @@
+freshness_days: 1
+null_fraction: 0
+tables:
+  suppliers:
+    key: supplier_id
+    columns: {supplier_id: string, name: string, country: string, tier: int, facility_id: string}
+    references: {facility_id: facilities}
+  facilities:
+    key: facility_id
+    columns: {facility_id: string, name: string, country: string, capacity: int}
+  skus:
+    key: sku_id
+    columns: {sku_id: string, product: string, supplier_id: string, unit_price: int, daily_units: int}
+    references: {supplier_id: suppliers}
+  bom:
+    key: edge_id
+    columns: {edge_id: string, source_id: string, target_id: string, share: double}
+    references: {source_id: suppliers, target_id: suppliers}
+  shipments:
+    key: shipment_id
+    columns: {shipment_id: string, supplier_id: string, facility_id: string, arrival: date, lead_days: int, units: int}
+    references: {supplier_id: suppliers, facility_id: facilities}
+  events:
+    key: event_id
+    columns: {event_id: string, supplier_id: string, event_date: date, kind: string, severity: double, duration: int}
+    references: {supplier_id: suppliers}
+  contracts:
+    key: contract_id
+    columns: {contract_id: string, supplier_id: string, target_days: int, penalty_usd: int, spare_capacity: double}
+    references: {supplier_id: suppliers}
+  risk:
+    key: supplier_id
+    columns: {supplier_id: string, lead_variance: double, entropy: double, elasticity: double, risk_score: double, breach_rate: double, shipments: bigint}
+    references: {supplier_id: suppliers}
+  throughput:
+    key: facility_id
+    columns: {facility_id: string, volume: bigint, mean_lead: double, shipments: bigint}
+    references: {facility_id: facilities}

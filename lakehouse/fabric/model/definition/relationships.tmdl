@@ -1,0 +1,3 @@
+relationship risk_supplier
+	fromColumn: Risk.supplier_id
+	toColumn: Suppliers.supplier_id

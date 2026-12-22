@@ -1,0 +1,55 @@
+bundle:
+  name: aegisgraph
+sync:
+  paths: [../..]
+  exclude: [../../apps, ../../.tools, ../../.venv, ../../build]
+variables:
+  node_type:
+    default: Standard_DS3_v2
+  as_of:
+    default: "2026-12-21"
+resources:
+  cluster_policies:
+    bounded:
+      name: aegisgraph-bounded-${bundle.target}
+      definition: |
+        {
+          "num_workers": {"type":"range","minValue":1,"maxValue":4},
+          "data_security_mode": {"type":"fixed","value":"USER_ISOLATION"},
+          "cluster_type": {"type":"fixed","value":"job"}
+        }
+  jobs:
+    refresh:
+      name: aegisgraph-refresh
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      job_clusters:
+        - job_cluster_key: pipeline
+          new_cluster:
+            policy_id: ${resources.cluster_policies.bounded.id}
+            data_security_mode: USER_ISOLATION
+            spark_version: 16.4.x-scala2.12
+            num_workers: 2
+            node_type_id: ${var.node_type}
+      tasks:
+        - task_key: bootstrap
+          job_cluster_key: pipeline
+          spark_python_task:
+            python_file: bootstrap.py
+        - task_key: medallion
+          depends_on: [{task_key: bootstrap}]
+          job_cluster_key: pipeline
+          max_retries: 1
+          spark_python_task:
+            python_file: refresh.py
+            parameters: ["${var.as_of}"]
+          libraries:
+            - pypi: {package: PyYAML==6.0.3}
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
