@@ -1,0 +1,54 @@
+Supplier:
+  table: gold.suppliers
+  key: supplier_id
+  label: name
+  aliases: [supplier, suppliers, vendor, vendors]
+  freshness_hours: 24
+Facility:
+  table: gold.facilities
+  key: facility_id
+  label: name
+  aliases: [facility, facilities, plant, plants]
+  freshness_hours: 24
+Product:
+  table: gold.skus
+  key: sku_id
+  label: product
+  aliases: [product, products, sku, skus]
+  freshness_hours: 24
+Allocation:
+  table: gold.bom
+  key: edge_id
+  label: edge_id
+  aliases: [allocation, allocations, bom]
+  freshness_hours: 24
+Shipment:
+  table: gold.shipments
+  key: shipment_id
+  label: shipment_id
+  aliases: [shipment, shipments]
+  freshness_hours: 24
+Disruption:
+  table: gold.events
+  key: event_id
+  label: kind
+  aliases: [disruption, events, event type, disruptions]
+  freshness_hours: 24
+Contract:
+  table: gold.contracts
+  key: contract_id
+  label: contract_id
+  aliases: [contract, contracts, sla]
+  freshness_hours: 24
+RiskProfile:
+  table: gold.risk
+  key: supplier_id
+  label: supplier_id
+  aliases: [risk profile, risk profiles]
+  freshness_hours: 24
+Throughput:
+  table: gold.throughput
+  key: facility_id
+  label: facility_id
+  aliases: [throughput]
+  freshness_hours: 24

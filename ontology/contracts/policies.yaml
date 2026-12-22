@@ -1,0 +1,17 @@
+roles:
+  analyst:
+    denied: [contracts.penalty_usd]
+    max_rows: 100
+    max_scan: 5000
+    max_trials: 10000
+  executive:
+    denied: []
+    max_rows: 100
+    max_scan: 10000
+    max_trials: 20000
+  viewer:
+    denied: [contracts.penalty_usd, skus.unit_price]
+    max_rows: 20
+    max_scan: 1000
+    max_trials: 0
+simulation_tables: [suppliers, risk, skus, bom, contracts, events]

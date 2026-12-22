@@ -1,0 +1,70 @@
+supplier_risk:
+  entity: RiskProfile
+  field: risk_score
+  aggregate: AVG
+  formula: "AVG(risk.risk_score)"
+  aliases: [supplier risk, risk score, supplier risk score, average risk, risk scores]
+  groups: [Supplier, Facility, Product]
+lead_variance:
+  entity: RiskProfile
+  field: lead_variance
+  aggregate: AVG
+  formula: "AVG(risk.lead_variance)"
+  aliases: [lead time variance, lead variance, lead-time variance]
+  groups: [Supplier, Facility, Product]
+entropy:
+  entity: RiskProfile
+  field: entropy
+  aggregate: AVG
+  formula: "AVG(risk.entropy)"
+  aliases: [sourcing entropy, dependency entropy, entropy, single-source dependency entropy]
+  groups: [Supplier, Facility, Product]
+elasticity:
+  entity: RiskProfile
+  field: elasticity
+  aggregate: AVG
+  formula: "AVG(risk.elasticity)"
+  aliases: [disruption elasticity, elasticity]
+  groups: [Supplier, Facility, Product]
+breach_rate:
+  entity: RiskProfile
+  field: breach_rate
+  aggregate: AVG
+  formula: "AVG(risk.breach_rate)"
+  aliases: [breach rate, sla breach rate]
+  groups: [Supplier, Facility, Product]
+volume:
+  entity: Throughput
+  field: volume
+  aggregate: SUM
+  formula: "SUM(throughput.volume)"
+  aliases: [shipment volume, volume, total units]
+  groups: [Facility]
+mean_lead:
+  entity: Throughput
+  field: mean_lead
+  aggregate: AVG
+  formula: "AVG(throughput.mean_lead)"
+  aliases: [mean lead time, average lead time]
+  groups: [Facility]
+event_count:
+  entity: Disruption
+  field: event_id
+  aggregate: COUNT
+  formula: "COUNT(events.event_id)"
+  aliases: [event count, disruption count, number of disruptions]
+  groups: [Disruption, Supplier, Facility, Product]
+penalty:
+  entity: Contract
+  field: penalty_usd
+  aggregate: SUM
+  formula: "SUM(contracts.penalty_usd)"
+  aliases: [penalty, contract penalty, sla penalties]
+  groups: [Contract, Supplier, Facility, Product]
+revenue_at_risk:
+  entity: RiskProfile
+  field: risk_score
+  aggregate: SIMULATE
+  formula: "mean(sum(delay_days * daily_units * unit_price))"
+  aliases: [revenue at risk, revenue-at-risk, disruption impact, delay distribution, dual sourcing, dual-sourcing]
+  groups: [Supplier]

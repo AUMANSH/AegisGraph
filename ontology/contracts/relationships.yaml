@@ -1,0 +1,10 @@
+locatedAt: {source: Supplier, target: Facility, from: facility_id, to: facility_id, inverse: inverselocatedAt}
+producedBy: {source: Product, target: Supplier, from: supplier_id, to: supplier_id, inverse: inverseproducedBy}
+hasSource: {source: Allocation, target: Supplier, from: source_id, to: supplier_id, inverse: inversehasSource}
+feeds: {source: Allocation, target: Supplier, from: target_id, to: supplier_id, inverse: inversefeeds}
+sentBy: {source: Shipment, target: Supplier, from: supplier_id, to: supplier_id, inverse: inversesentBy}
+deliveredTo: {source: Shipment, target: Facility, from: facility_id, to: facility_id, inverse: inversedeliveredTo}
+affects: {source: Disruption, target: Supplier, from: supplier_id, to: supplier_id, inverse: inverseaffects}
+covers: {source: Contract, target: Supplier, from: supplier_id, to: supplier_id, inverse: inversecovers}
+scores: {source: RiskProfile, target: Supplier, from: supplier_id, to: supplier_id, inverse: inversescores}
+measures: {source: Throughput, target: Facility, from: facility_id, to: facility_id, inverse: inversemeasures}

@@ -1,0 +1,53 @@
+@prefix ag: <https://aegisgraph.org/supply#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://aegisgraph.org/supply> a owl:Ontology .
+
+ag:Supplier a owl:Class ; rdfs:label "Supplier" .
+ag:Facility a owl:Class ; rdfs:label "Facility" .
+ag:Product a owl:Class ; rdfs:label "Product" .
+ag:Allocation a owl:Class ; rdfs:label "Allocation" .
+ag:Shipment a owl:Class ; rdfs:label "Shipment" .
+ag:Disruption a owl:Class ; rdfs:label "Disruption" .
+ag:Contract a owl:Class ; rdfs:label "Contract" .
+ag:RiskProfile a owl:Class ; rdfs:label "RiskProfile" .
+ag:Throughput a owl:Class ; rdfs:label "Throughput" .
+
+[] a owl:AllDisjointClasses ; owl:members ( ag:Supplier ag:Facility ag:Product ag:Allocation ag:Shipment ag:Disruption ag:Contract ag:RiskProfile ag:Throughput ) .
+
+ag:locatedAt a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Facility ; owl:inverseOf ag:inverselocatedAt .
+ag:inverselocatedAt a owl:ObjectProperty ; rdfs:domain ag:Facility ; rdfs:range ag:Supplier .
+ag:producedBy a owl:ObjectProperty ; rdfs:domain ag:Product ; rdfs:range ag:Supplier ; owl:inverseOf ag:inverseproducedBy .
+ag:inverseproducedBy a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Product .
+ag:hasSource a owl:ObjectProperty ; rdfs:domain ag:Allocation ; rdfs:range ag:Supplier ; owl:inverseOf ag:inversehasSource .
+ag:inversehasSource a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Allocation .
+ag:feeds a owl:ObjectProperty ; rdfs:domain ag:Allocation ; rdfs:range ag:Supplier ; owl:inverseOf ag:inversefeeds .
+ag:inversefeeds a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Allocation .
+ag:sentBy a owl:ObjectProperty ; rdfs:domain ag:Shipment ; rdfs:range ag:Supplier ; owl:inverseOf ag:inversesentBy .
+ag:inversesentBy a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Shipment .
+ag:deliveredTo a owl:ObjectProperty ; rdfs:domain ag:Shipment ; rdfs:range ag:Facility ; owl:inverseOf ag:inversedeliveredTo .
+ag:inversedeliveredTo a owl:ObjectProperty ; rdfs:domain ag:Facility ; rdfs:range ag:Shipment .
+ag:affects a owl:ObjectProperty ; rdfs:domain ag:Disruption ; rdfs:range ag:Supplier ; owl:inverseOf ag:inverseaffects .
+ag:inverseaffects a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Disruption .
+ag:covers a owl:ObjectProperty ; rdfs:domain ag:Contract ; rdfs:range ag:Supplier ; owl:inverseOf ag:inversecovers .
+ag:inversecovers a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:Contract .
+ag:scores a owl:ObjectProperty ; rdfs:domain ag:RiskProfile ; rdfs:range ag:Supplier ; owl:inverseOf ag:inversescores .
+ag:inversescores a owl:ObjectProperty ; rdfs:domain ag:Supplier ; rdfs:range ag:RiskProfile .
+ag:measures a owl:ObjectProperty ; rdfs:domain ag:Throughput ; rdfs:range ag:Facility ; owl:inverseOf ag:inversemeasures .
+ag:inversemeasures a owl:ObjectProperty ; rdfs:domain ag:Facility ; rdfs:range ag:Throughput .
+
+ag:supplierId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain ag:Supplier ; rdfs:range xsd:string .
+ag:tier a owl:DatatypeProperty ; rdfs:domain ag:Supplier ; rdfs:range xsd:integer .
+ag:share a owl:DatatypeProperty ; rdfs:domain ag:Allocation ; rdfs:range xsd:double .
+ag:supplier_risk a owl:DatatypeProperty ; rdfs:domain ag:RiskProfile ; rdfs:range xsd:double .
+ag:lead_variance a owl:DatatypeProperty ; rdfs:domain ag:RiskProfile ; rdfs:range xsd:double .
+ag:entropy a owl:DatatypeProperty ; rdfs:domain ag:RiskProfile ; rdfs:range xsd:double .
+ag:elasticity a owl:DatatypeProperty ; rdfs:domain ag:RiskProfile ; rdfs:range xsd:double .
+ag:breach_rate a owl:DatatypeProperty ; rdfs:domain ag:RiskProfile ; rdfs:range xsd:double .
+ag:volume a owl:DatatypeProperty ; rdfs:domain ag:Throughput ; rdfs:range xsd:double .
+ag:mean_lead a owl:DatatypeProperty ; rdfs:domain ag:Throughput ; rdfs:range xsd:double .
+ag:event_count a owl:DatatypeProperty ; rdfs:domain ag:Disruption ; rdfs:range xsd:integer .
+ag:penalty a owl:DatatypeProperty ; rdfs:domain ag:Contract ; rdfs:range xsd:double .
+ag:revenue_at_risk a owl:DatatypeProperty ; rdfs:domain ag:RiskProfile ; rdfs:range xsd:double .
