@@ -1,0 +1,94 @@
+# AegisGraph
+
+[Live platform](https://aegisgraph-eta.vercel.app) · [Decision workbench](https://aegisgraph-eta.vercel.app/workbench) · [Deployment guide](docs/operations.md) · [CI](https://github.com/AUMANSH/AegisGraph/actions/workflows/ci.yml)
+
+AegisGraph maps upstream supply shocks to delayed finished goods and revenue exposure. A PySpark pipeline produces a verified Delta data model. An OWL ontology binds business requests to physical columns and allowed joins. The runtime checks each plan before releasing results, SQL, PySpark and simulation traces.
+
+The public deployment runs on a seeded snapshot dated 2026-12-21. It needs no cloud credentials. Open the workbench and run **Simulate revenue at risk for S301** to follow a material shortage through two tiers of suppliers. Switch to **Adversarial request** to inspect a refusal.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  R[Seven JSONL feeds] --> B[Bronze ingestion]
+  B --> Q[Quarantine]
+  B --> S[Silver SCD2]
+  S --> D{Contract checks}
+  D -->|pass| G[Gold features and facts]
+  D -->|fail| H[Stop publication]
+  G --> U[Databricks Unity Catalog]
+  G --> F[Fabric OneLake]
+  G --> O[OWL and YAML resolver]
+  O --> P[Planner and grounding]
+  P --> C[SQL and PySpark]
+  C --> M[Monte Carlo propagation]
+  C --> A[Policy audit]
+  M --> A
+  A --> E[Evaluation suite]
+  G --> X[Verified web snapshot]
+  E --> X
+  O --> X
+  X --> W[Next.js route handlers]
+  W --> I[Interactive workbench]
+```
+
+| Component | Invariant |
+| --- | --- |
+| [Lakehouse](lakehouse/run.py) | Malformed records are quarantined. A broken reference, allocation or data contract stops publication. |
+| [Ontology](ontology/schema/supply_chain.ttl) | Every metric has an OWL domain, a Gold binding, a grouping policy and a bounded join path. |
+| [Runtime](agents/runtime/engine.py) | A plan must bind against the catalog twice and respect row, freshness, role and scan budgets. |
+| [Simulation](agents/tools/risk_model.py) | A shock travels from higher tier numbers to lower ones. Alternate routes use available spare capacity. |
+| [Web](apps/web) | The server executes typed plans over the snapshot. The public role is fixed to analyst. |
+
+## Verification
+
+The [benchmark report](evals/results/eval_report.json) contains 36 cases with per-case bindings, generated code or refusal reasons. All 36 passed. The suite includes 16 approved requests and 20 expected refusals. The following scores describe those cases only.
+
+| Metric | Score |
+| --- | ---: |
+| `grounding_accuracy` | 100.0% |
+| `refusal_precision` | 100.0% |
+| `sql_validity_rate` | 100.0% |
+| `pyspark_validity_rate` | 100.0% |
+| `policy_compliance_rate` | 100.0% |
+
+The Python suite includes 31 tests, including execution of every accepted benchmark query using local Spark DataFrames and comparison with SQL results. The 40 web tests cover matching SQL and PySpark output, simulation invariants, role restrictions, masked fields and an isolated live-planner adapter test. The public smoke suite checks four pages and three API outcomes.
+
+## Local setup
+
+Use Python 3.12, JDK 17 and Node.js 24. Set `JAVA_HOME` to the JDK directory. Run these commands at the repository root on Linux or macOS.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[test]'
+python -m lakehouse.run
+python -m pytest -q
+python -m evals.run
+python -m scripts.export
+python scripts/audit.py
+```
+
+On Windows activate the environment with `.\.venv\Scripts\Activate.ps1`. Use a writable temporary directory without an exclamation mark for the Spark launcher. Run `python -m lakehouse.datagen.generate` separately to regenerate only the raw files.
+
+The web application also runs independently using the checked-in snapshot.
+
+```sh
+cd apps/web
+npm ci
+npm run lint
+npx tsc --noEmit
+npm test
+npm run build
+npm start
+```
+
+Open [localhost](http://localhost:3000) or run `python scripts/smoke.py http://127.0.0.1:3000` from a second shell at the repository root. Use `npm run dev` for development.
+
+## Operating boundaries
+
+- The generator produces 32 suppliers, four facilities, six SKUs, 28 sourcing edges, 2,880 unique shipments, 108 events and 32 contracts. Two bad inputs test quarantine.
+- The web runtime queries a versioned snapshot. Freshness uses the snapshot date. It does not claim a live connection to either enterprise platform.
+- All data is synthetic and public. Masking illustrates role enforcement in the application. Do not commit private data or keys.
+- Reroutes are recommendations. No purchase order or supplier allocation changes outside the simulator.
+- Read [operations and modeling assumptions](docs/operations.md) before attaching enterprise data or changing governance rules.
