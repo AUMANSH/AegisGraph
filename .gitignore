@@ -17,6 +17,8 @@ metastore_db/
 artifacts/
 build/
 dist/
+/marketplace/
+/output/
 *.egg-info/
 .DS_Store
 .databricks/

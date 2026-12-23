@@ -10,6 +10,8 @@ Quality checks compare exact Spark types, required-field coverage, latest busine
 
 ## Risk interpretation
 
+These defaults apply to the governed query console. [Delivery replay](replay.md) uses an empirical shock distribution and a limited view of the same public graph. Both paths evaluate the same rerouting objective.
+
 - Rolling population variance uses the most recent 30 calendar days of arrivals. Sourcing entropy uses base-two allocation weights. A single supplier has zero entropy. Suppliers without modeled upstream allocations also receive zero.
 - Disruption elasticity is the regression slope of lead time divided by contracted lead time against the strongest incident severity in the five-day window ending at arrival.
 - A Beta(2, 8) prior smooths the observed breach rate. Variance, elasticity and entropy shift log odds. A monotone correction matches mean risk to portfolio breach prevalence. This is in-sample calibration. Validate discrimination and calibration on future periods before operational use.

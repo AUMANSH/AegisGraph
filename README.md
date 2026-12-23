@@ -6,6 +6,22 @@ AegisGraph maps upstream supply shocks to delayed finished goods and revenue exp
 
 The public deployment runs on a seeded snapshot dated 2026-12-21. It needs no cloud credentials. Open the workbench and run **Simulate revenue at risk for S301** to follow a material shortage through two tiers of suppliers. Switch to **Adversarial request** to inspect a refusal.
 
+## Analyze your shipments
+
+Open [Analyze your data](https://aegisgraph-eta.vercel.app/workbench/shipments) in the workbench. Enter one completed shipment, paste spreadsheet rows or import a CSV or JSON file. Filter by supplier and test an additional delay of up to 30 days. The browser calculates the value of late goods from the quantities and prices you provide. [Supported columns and example](docs/replay.md#shipment-analysis)
+
+## Replay historical deliveries
+
+Open [Replay delivery history](https://aegisgraph-eta.vercel.app/workbench/replay) to compare the observed frequency and severity of late deliveries by transport mode. The included [USAID SCMS history](docs/replay.md) covers 7,020 unambiguous delivery notices from 2006–2015, including 798 late arrivals. Alternatively, choose **Local file** to analyze a CSV or JSON file in the browser. Neither path requires a provider key.
+
+The simulator samples observed delivery deviations and applies them to one Tier 3 supplier in the synthetic network. It estimates delayed sales by product and compares a capacity-constrained reroute against the same trials. The dollar amounts are scenario estimates. [Data provenance, input format and assumptions](docs/replay.md)
+
+```sh
+python -m scripts.replay
+python -m scripts.replay --mode Truck --late-only --trials 500
+python -m scripts.replay --history build/deliveries.csv --supplier S301
+```
+
 ## Architecture
 
 ```mermaid
@@ -30,6 +46,9 @@ flowchart LR
   O --> X
   X --> W[Next.js route handlers]
   W --> I[Interactive workbench]
+  X --> N[Public network fields]
+  N --> L[Browser replay]
+  T[Historical counts or local CSV / JSON] --> L
 ```
 
 | Component | Invariant |
@@ -52,7 +71,7 @@ The [benchmark report](evals/results/eval_report.json) contains 36 cases with pe
 | `pyspark_validity_rate` | 100.0% |
 | `policy_compliance_rate` | 100.0% |
 
-The Python suite includes 31 tests, including execution of every accepted benchmark query using local Spark DataFrames and comparison with SQL results. The 40 web tests cover matching SQL and PySpark output, simulation invariants, role restrictions, masked fields and an isolated live-planner adapter test. The public smoke suite checks four pages and three API outcomes.
+The 49 Python tests include execution of every accepted benchmark query using local Spark DataFrames and comparison with SQL results. The 50 web tests cover shipment analysis, matching SQL and PySpark output, simulation invariants, role restrictions, masked fields and an isolated live-planner adapter test. Both suites check delivery replay against the same numerical scenarios. The smoke suite checks six pages and three API outcomes.
 
 ## Local setup
 
@@ -89,6 +108,6 @@ Open [localhost](http://localhost:3000) or run `python scripts/smoke.py http://1
 
 - The generator produces 32 suppliers, four facilities, six SKUs, 28 sourcing edges, 2,880 unique shipments, 108 events and 32 contracts. Two bad inputs test quarantine.
 - The web runtime queries a versioned snapshot. Freshness uses the snapshot date. It does not claim a live connection to either enterprise platform.
-- All data is synthetic and public. Masking illustrates role enforcement in the application. Do not commit private data or keys.
+- Gold contains synthetic data. Delivery replay uses separate historical statistics or a local file. Masking illustrates role enforcement in the application. Do not commit private data or keys.
 - Reroutes are recommendations. No purchase order or supplier allocation changes outside the simulator.
 - Read [operations and modeling assumptions](docs/operations.md) before attaching enterprise data or changing governance rules.

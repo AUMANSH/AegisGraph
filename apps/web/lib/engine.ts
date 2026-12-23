@@ -118,7 +118,7 @@ export function run(input: Input, emit?: (t: Trace) => void) {
         (rows.length === 1 ? " row" : " rows"),
     );
     const simulation = binding.supplier
-      ? simulate(binding.supplier, binding.trials)
+      ? simulate(data, binding.supplier, binding.trials, { events: data.events })
       : null;
     if (simulation)
       log(

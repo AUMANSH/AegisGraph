@@ -53,7 +53,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={
+                  pathname === href
+                    ? "page"
+                    : pathname.startsWith(href + "/")
+                      ? "location"
+                      : undefined
+                }
               >
                 <Icon size={16} />
                 {name}
