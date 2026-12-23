@@ -4,7 +4,6 @@ import {
   ChartNoAxesColumn,
   ShieldCheck,
   CheckCircle2,
-  CalendarDays,
   ArrowUpRight,
 } from "lucide-react";
 import { Topology } from "@/components/Topology";
@@ -33,15 +32,9 @@ export default function Overview() {
         title="System overview"
         desc="Supply chain risk intelligence and pipeline telemetry."
       >
-        <div className="flex items-center gap-5">
-          <span className="snapshot">
-            <CalendarDays size={15} />
-            {quality.as_of} UTC
-          </span>
-          <Link className="btn primary" href="/workbench">
-            Open workbench <ArrowRight size={16} />
-          </Link>
-        </div>
+        <Link className="btn primary" href="/workbench">
+          Open workbench <ArrowRight size={16} />
+        </Link>
       </PageTitle>
       <Topology />
       <div className="pair">
