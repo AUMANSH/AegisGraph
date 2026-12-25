@@ -1,6 +1,6 @@
 # AegisGraph
 
-[Live platform](https://aegisgraph-eta.vercel.app) · [Decision workbench](https://aegisgraph-eta.vercel.app/workbench) · [Deployment guide](docs/operations.md) · [CI](https://github.com/AUMANSH/AegisGraph/actions/workflows/ci.yml)
+[Live platform](https://aegisgraph-eta.vercel.app) · [Decision workbench](https://aegisgraph-eta.vercel.app/workbench) · [Free skill on Agensi](https://www.agensi.io/skills/aegisgraph-shipment-delays-and-supplier-rerouting) · [Deployment guide](docs/operations.md) · [CI](https://github.com/AUMANSH/AegisGraph/actions/workflows/ci.yml)
 
 AegisGraph maps upstream supply shocks to delayed finished goods and revenue exposure. A PySpark pipeline produces a verified Delta data model. An OWL ontology binds business requests to physical columns and allowed joins. The runtime checks each plan before releasing results, SQL, PySpark and simulation traces.
 
@@ -9,6 +9,16 @@ The public deployment runs on a seeded snapshot dated 2026-12-21. It needs no cl
 ## Analyze your shipments
 
 Open [Analyze your data](https://aegisgraph-eta.vercel.app/workbench/shipments) in the workbench. Enter one completed shipment, paste spreadsheet rows or import a CSV or JSON file. Filter by supplier and test an additional delay of up to 30 days. The browser calculates the value of late goods from the quantities and prices you provide. [Supported columns and example](docs/replay.md#shipment-analysis)
+
+## Run the Agensi skill locally
+
+[AegisGraph — Shipment Delays and Supplier Rerouting](https://www.agensi.io/skills/aegisgraph-shipment-delays-and-supplier-rerouting) is available free on Agensi. The standalone analyzer runs with Python 3.10+ and the standard library. Give your agent completed deliveries as CSV, JSON or individual records. Add a three-tier supplier network to compare sourcing options, then export the results as HTML and JSON.
+
+Try this request with the fictional data included in the skill.
+
+> Use the sample shipments and network in USD. Simulate a disruption at R1 with 2,000 trials and seed 42. Which transfer reduces mean delayed sales the most?
+
+In this example, shifting 30% of M1 demand from R1 to R2 reduces estimated mean delayed sales from **$2,170.42 to $1,387.10** before switching costs. The simulation draws from just six R1 deliveries. Treat the result as a demonstration of the model.
 
 ## Replay historical deliveries
 
